@@ -1,0 +1,106 @@
+
+
+  .masonry {
+    display: flex;
+    gap: var(--spacing-s);
+    margin: 0 var(--space-side);
+
+    .col {
+        flex: 1;              /* elke kolom even breed */
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-m);
+    }
+
+    img {
+        width: 100%;
+        display: block;
+        object-fit: cover;
+        border-radius: var(--radius-s);
+    }
+
+    figcaption {
+        font-style: italic;
+        font-size: 0.9em;
+        color: var(--color-secondary);
+    }
+    figure {
+        margin: 0;
+      }
+    figure:hover  figcaption{
+        color: var(--color-dark);
+    }
+  }
+  
+
+
+  
+  
+  
+  
+  
+  
+  
+  
+dialog::backdrop { background: rgba(0, 0, 0, .45); }
+
+dialog {
+  border: 0;
+  border-radius: var(--radius);
+  padding: var(--spacing-m);
+  padding-top: 6rem;
+  width: 70vw;
+  height: 80vh;
+  margin: auto;
+  inset: 0;
+  background-color: transparent;
+  background-image: url("/images/archivemappng.png");
+  background-size: 100% 100%;     /* rekt mee met de dialoggrootte */
+  background-repeat: no-repeat;
+  border: 0;                    
+}
+
+dialog[open] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;      
+  grid-template-rows: auto auto 1fr;
+  column-gap: 40px;
+  row-gap: 24px;
+  grid-template-areas:
+    "img  h2"
+    "img  p"
+    "img  boxes";
+}
+
+
+dialog img:first-of-type {
+  grid-area: img;
+  align-self: start;
+  max-height: 100%;     
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--radius-s);
+}
+
+dialog h2 { grid-area: h2; align-self: end; margin: 0; }
+dialog p  { grid-area: p;  align-self: start; margin: 0; color: var(--color-secondary); }
+
+
+dialog .boxes {
+  grid-area: boxes;
+  align-self: end;              
+
+  img {
+    border-radius: var(--radius-s);
+  }
+}
+
+.close {
+  grid-area: h2;                          
+  justify-self: end;
+  align-self: start;
+  border: 0;
+  background: none;
+  font-size: 24px;
+  cursor: pointer;
+}
